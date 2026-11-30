@@ -1,5 +1,5 @@
 # Reguły odpowiedzi Jira
-Wersja 0.26 — aktywne, 25.11.2026
+Wersja 0.27 — aktywne, 30.11.2026
 
 Projekt: PTDST
 Kolejka: Dzisiaj uaktualnione
@@ -181,9 +181,18 @@ W celu wykonania analizy stanu magazynowego proszę zapoznać się z artykułem:
 [Historia operacji magazynowych](https://darsoft.atlassian.net/servicedesk/customer/kb/view/380338221)
 
 ## Reguła R-013 — automatyczne zamknięcie zgłoszenia z błędem HostNotFound
-Warunek: w nierozwiązanym zgłoszeniu PTDST z kolejki 279 bieżący błąd sieciowy to `HostNotFound`, `Host not found` lub `Nieznany host`, albo pole `NET_KOD` zawiera kod gniazda Windows `11001`. Porównuj komunikaty bez rozróżniania wielkości liter. Zgłoszenie PTDST-60276 jest przykładem dopasowania. Reguła obejmuje wszystkie hosty i integracje. Ogólny komunikat o problemie sieciowym, inny kod lub wzmianka o wcześniejszym błędzie bez potwierdzenia bieżącego problemu nie wystarczają.
+Warunek: w nierozwiązanym zgłoszeniu PTDST z kolejki 279 bieżący błąd sieciowy to `HostNotFound`, `Host not found` lub `Nieznany host`, albo pole `NET_KOD` zawiera kod gniazda Windows `11001`. Porównuj komunikaty bez rozróżniania wielkości liter. Zgłoszenie PTDST-60276 jest przykładem dopasowania. Reguła obejmuje wszystkie hosty i integracje z wyjątkiem przypadków objętych R-014. Ogólny komunikat o problemie sieciowym, inny kod lub wzmianka o wcześniejszym błędzie bez potwierdzenia bieżącego problemu nie wystarczają.
 Działanie: podczas obsługi kolejki z zapisem przejdź bezpośrednio do statusu „Rozwiązane”, bez publikowania odpowiedzi i bez dodawania notatki. R-001 ma pierwszeństwo. Jeśli nie można ustalić zgłaszającego albo historia wskazuje inny bieżący problem wymagający obsługi, pozostaw zgłoszenie do weryfikacji. Przed zapisem potwierdź aktualny status, dopasowanie i dostępność przejścia. Po zapisie zweryfikuj status i odnotuj wynik w raporcie. Jeśli przejście jest niedostępne, zgłoś to w raporcie.
 Reguła jest zatwierdzona 25.11.2026 do automatycznego stosowania podczas obsługi kolejki z zapisem.
+
+## Reguła R-014 — BDO: nieznany host
+Warunek: nierozwiązane zgłoszenie PTDST z kolejki 279 dotyczy bieżącego błędu rozpoznawania hosta w integracji BDO. Wymagaj komunikatu „Nieznany host”, „Host not found”, „HostNotFound” lub kodu `NET_KOD` 11001 oraz kontekstu BDO, np. hosta `rejestr-bdo.mos.gov.pl` lub operacji klienta BDO. Zatwierdzony przykład: PTDST-60445.
+Działanie: podczas zleconej obsługi z zapisem opublikuj poniższy komentarz, następnie zamknij zgłoszenie jako „Anulowane” z typem zamknięcia „Znany błąd”. R-001 ma pierwszeństwo. R-014 ma pierwszeństwo przed R-013 dla dopasowanych zgłoszeń BDO. Reguła stanowi wyjątek od ogólnej zasady pozostawiania zmiany statusu automatyzacji po komentarzu publicznym.
+Przed publikacją sprawdź historię komentarzy i dostępność właściwego przejścia oraz wartości zamknięcia. Jeśli komentarz już opublikowano i pozostaje dokończyć zamknięcie, nie powtarzaj komentarza. Jeśli brakuje właściwego przejścia lub wartości albo historia wskazuje inny bieżący problem, zgłoś sprawę do weryfikacji. Po zamknięciu sprawdź status i typ zamknięcia.
+
+### Wzór odpowiedzi R-014
+Prosimy zapoznać się z artykułem:
+[BDO. Nieznany host](https://darsoft.atlassian.net/servicedesk/customer/kb/view/2865397774?source=issue-view)
 
 ## Warunki przyszłego uruchomienia
 Zatwierdź reguły i upoważnienie do publicznych odpowiedzi. Filtr kolejki został podany i sprawdzony przez API. Zweryfikuj źródła wiedzy i przejścia statusów. Skonfiguruj harmonogram i trwały rejestr przetwarzania.
