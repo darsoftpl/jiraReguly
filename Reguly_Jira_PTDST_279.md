@@ -1,5 +1,5 @@
 # Reguły odpowiedzi Jira
-Wersja 0.27 — aktywne, 30.11.2026
+Wersja 0.28 — aktywne, 02.12.2026
 
 Projekt: PTDST
 Kolejka: Dzisiaj uaktualnione
@@ -193,6 +193,14 @@ Przed publikacją sprawdź historię komentarzy i dostępność właściwego prz
 ### Wzór odpowiedzi R-014
 Prosimy zapoznać się z artykułem:
 [BDO. Nieznany host](https://darsoft.atlassian.net/servicedesk/customer/kb/view/2865397774?source=issue-view)
+
+## Reguła R-015 — przekroczenie czasu oczekiwania na operację w bazie danych
+Warunek: tytuł lub opis zawiera komunikat „Przekroczono czas oczekiwania na wykonanie operacji w bazie danych”, a szczegóły błędu SQL zawierają kod `-2`, np. w polu `DB_BLEDY`. Przykład zatwierdzony 02.12.2026: PTDST-60510. Kategoria `DB_KATEGORIA` „Przekroczenie czasu oczekiwania na operację w bazie danych” potwierdza dopasowanie.
+Dla komunikatu o przekroczeniu czasu podczas operacji bazodanowej stosuj R-015. Gdy opis wskazuje wprost na błąd nawiązania połączenia (`Uruchomienie_BazaDanych` / `PolaczSQL`, jak w PTDST-59920), stosuj R-002. Jeśli opis lub historia potwierdzają problem z wykonaniem konkretnego zapytania przy działającym połączeniu, przekaż sprawę do dalszej analizy.
+Stosuj poniższy wzór zgodnie z nadrzędną R-001 i ogólnymi zasadami obsługi kolejki, publikacji oraz weryfikacji statusu.
+
+### Wzór odpowiedzi R-015
+Powodem problemu jest chwilowy brak komunikacji z serwerem baz danych. Jeżeli problem będzie się częściej powtarzał, zalecam zgłoszenie problemu Państwa informatykowi w celu przeprowadzenia odpowiedniej diagnostyki komputera i sieci.
 
 ## Warunki przyszłego uruchomienia
 Zatwierdź reguły i upoważnienie do publicznych odpowiedzi. Filtr kolejki został podany i sprawdzony przez API. Zweryfikuj źródła wiedzy i przejścia statusów. Skonfiguruj harmonogram i trwały rejestr przetwarzania.
