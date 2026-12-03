@@ -1,5 +1,5 @@
 # Reguły odpowiedzi Jira
-Wersja 0.28 — aktywne, 02.12.2026
+Wersja 0.29 — aktywne, 03.12.2026
 
 Projekt: PTDST
 Kolejka: Dzisiaj uaktualnione
@@ -202,9 +202,17 @@ Stosuj poniższy wzór zgodnie z nadrzędną R-001 i ogólnymi zasadami obsługi
 ### Wzór odpowiedzi R-015
 Powodem problemu jest chwilowy brak komunikacji z serwerem baz danych. Jeżeli problem będzie się częściej powtarzał, zalecam zgłoszenie problemu Państwa informatykowi w celu przeprowadzenia odpowiedniej diagnostyki komputera i sieci.
 
+## Reguła R-016 — CEPIK: przekroczony limit oznaczeń pojazdu przy unieważnianiu
+Warunek: nierozwiązane zgłoszenie PTDST z kolejki 279 dotyczy unieważniania dokumentów w CEPIK, a bieżąca odpowiedź walidacyjna zawiera komunikat „oznaczeniaPojazdu - wielkość musi należeć do zakresu od 0 do 4”. Końcowa interpunkcja nie wpływa na dopasowanie. Przykład zatwierdzony 03.12.2026: PTDST-60528. Sam status HTTP 400 ani sam kontekst unieważniania nie wystarczają.
+
+Działanie: podczas zleconej obsługi z zapisem opublikuj poniższą odpowiedź, a następnie zamknij zgłoszenie ze statusem „Rozwiązane”. R-001 ma pierwszeństwo. R-016 stanowi wyjątek od ogólnej zasady pozostawiania zmiany statusu automatyzacji Jira po odpowiedzi publicznej. Przed publikacją sprawdź historię komentarzy i dostępność przejścia do statusu „Rozwiązane”. Jeżeli odpowiedź już opublikowano i pozostaje dokończenie zamknięcia, nie publikuj jej ponownie. Jeśli brakuje przejścia lub historia wskazuje inny bieżący problem, pozostaw zgłoszenie do weryfikacji. Po zamknięciu zweryfikuj status i odnotuj wynik w raporcie.
+
+### Wzór odpowiedzi R-016
+Obecnie CEPIK pozwala na przesłanie maksymalnie 4 oznaczeń pojazdu do unieważnienia.
+
 ## Warunki przyszłego uruchomienia
 Zatwierdź reguły i upoważnienie do publicznych odpowiedzi. Filtr kolejki został podany i sprawdzony przez API. Zweryfikuj źródła wiedzy i przejścia statusów. Skonfiguruj harmonogram i trwały rejestr przetwarzania.
 Przed zapisem sprawdzaj ponownie kolejkę i nowe komentarze. Rejestruj klucz zgłoszenia, obsłużoną wiadomość klienta, wersję reguły i identyfikator opublikowanego komentarza. Zapobiegaj równoległej obsłudze.
-Przy niepewnym wyniku zapisu odczytaj komentarze przed ponowieniem. Publikacja komentarza publicznego automatycznie zmienia status na Oczekiwanie na klienta przez konfigurację Jira (potwierdzone przez użytkownika i odczyt statusów PTDST-59912 oraz PTDST-59901 14.11.2026). Zgodnie z najnowszym poleceniem użytkownika z 18.11.2026 automatyzacja Jira została ponownie włączona. Nie wykonuj samodzielnego przejścia workflow po odpowiedzi. Odczytaj status po publikacji i działaniu automatyzacji; jeśli nadal nie jest oczekiwany, zgłoś rozbieżność w raporcie, bez ponawiania komentarza i bez samodzielnej zmiany statusu. Notatka wewnętrzna nie jest odpowiedzią publiczną i nie upoważnia do zmiany statusu; nadrzędna R-001 pozostaje w mocy.
+Przy niepewnym wyniku zapisu odczytaj komentarze przed ponowieniem. Publikacja komentarza publicznego automatycznie zmienia status na Oczekiwanie na klienta przez konfigurację Jira (potwierdzone przez użytkownika i odczyt statusów PTDST-59912 oraz PTDST-59901 14.11.2026). Zgodnie z najnowszym poleceniem użytkownika z 18.11.2026 automatyzacja Jira została ponownie włączona. Nie wykonuj samodzielnego przejścia workflow po odpowiedzi, chyba że zatwierdzona reguła wprost przewiduje zamknięcie. Odczytaj status po publikacji i działaniu automatyzacji; jeśli nadal nie jest oczekiwany, zgłoś rozbieżność w raporcie, bez ponawiania komentarza i bez samodzielnej zmiany statusu. Notatka wewnętrzna nie jest odpowiedzią publiczną i nie upoważnia do zmiany statusu; nadrzędna R-001 pozostaje w mocy.
 Nie zamykaj zgłoszeń bez osobnej reguły.
 Raport: link zgłoszenia, rozpoznany problem, źródło, reguła, proponowana odpowiedź i status lub powód pominięcia.
