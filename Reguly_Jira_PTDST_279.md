@@ -1,5 +1,5 @@
 # Reguły odpowiedzi Jira
-Wersja 0.30 — aktywne, 04.12.2026
+Wersja 0.31 — aktywne, 06.12.2026
 
 Projekt: PTDST
 Kolejka: Dzisiaj uaktualnione
@@ -93,7 +93,8 @@ Proszę zapoznać się z artykułem:
 
 ## Reguła R-005 — CEPIK: nieprawidłowe dane osoby
 Warunek: zgłoszenie dotyczy integracji CEPIK i zawiera komunikat „Nieprawidłowe dane osoby.” lub kod DICT500_SDP_TW_Z01_21 / TW_Z01_21. Przykład: błąd podczas unieważniania dokumentów lub wysyłania zaświadczenia o demontażu, jak w PTDST-59939.
-Sam komunikat Conflict / HTTP 409 lub „Wystąpił błąd walidacji twardej” bez rozpoznania błędu danych osoby nie wystarcza. Firma, identyfikatory pojazdu i błędu, daty oraz wersja aplikacji nie wpływają na dopasowanie.
+R-005 obejmuje również wariant z PTDST-60633, zatwierdzony 06.12.2026. Przy unieważnianiu dokumentów w CEPIK stosuj ten sam wzór, gdy bieżący błąd to „Przekazano niedozwolony stan oznaczenia.” lub gdy CEPIK zwraca kod `DICT500_SDP_TW_Z01_6DE` / `TW.Z01.6de`.
+Sam komunikat Conflict / HTTP 409 lub „Wystąpił błąd walidacji twardej” nie wystarcza do dopasowania R-005. Firma, identyfikatory pojazdu i błędu, daty oraz wersja aplikacji nie wpływają na dopasowanie.
 Przykład i dokładny wzór odpowiedzi zatwierdzone przez użytkownika 16.11.2026: PTDST-59939.
 Stosuj wyłącznie poniższy wzór. Nie zastępuj go odpowiedzią R-004 tylko z powodu wspólnego kontekstu unieważniania dokumentów; rozstrzyga konkretny komunikat lub kod błędu.
 Reguła nadrzędna R-001 pozostaje w mocy. Dla pozostałych zgłaszających odpowiedź publiczna podczas upoważnionej obsługi; status zmienia automatyzacja Jira, następnie zweryfikuj wynik zgodnie z zasadą ogólną poniżej.
