@@ -1,5 +1,5 @@
 # Reguły odpowiedzi Jira
-Wersja 0.31 — aktywne, 06.12.2026
+Wersja 0.32 — aktywne, 17.12.2026
 
 Projekt: PTDST
 Kolejka: Dzisiaj uaktualnione
@@ -211,6 +211,15 @@ Działanie: podczas zleconej obsługi z zapisem opublikuj poniższą odpowiedź,
 
 ### Wzór odpowiedzi R-016
 Obecnie CEPIK pozwala na przesłanie maksymalnie 4 oznaczeń pojazdu do unieważnienia.
+
+## Reguła R-017 — instrukcja inwentaryzacji lub remanentu
+Warunek: klient prosi o instrukcję lub pyta, jak wykonać inwentaryzację albo remanent w programie. Zatwierdzony przykład 17.12.2026: PTDST-61029 („bardzo proszę o instrukcję jak zrobić inwetaryzacje oraz remanent”). Literówki w słowach inwentaryzacja i remanent nie wpływają na dopasowanie. Nazwa aplikacji, firma i wersja programu nie wpływają na dopasowanie.
+Nie stosuj tej reguły, gdy zgłoszenie dotyczy błędu lub komunikatu podczas wykonywania inwentaryzacji, nieprawidłowych stanów po jej zatwierdzeniu albo cofnięcia już wykonanej inwentaryzacji. Takie sprawy pozostaw człowiekowi.
+Stosuj dokładnie poniższą odpowiedź zgodnie z nadrzędną R-001 i ogólnymi zasadami obsługi kolejki, publikacji oraz weryfikacji statusu. Nie powtarzaj odpowiedzi bez nowych istotnych informacji. Jeśli klient zapoznał się z artykułem i nadal potrzebuje pomocy, przekaż sprawę do dalszej analizy.
+
+### Wzór odpowiedzi R-017
+W celu wykonania tego zadania proszę zapoznać się z artykułem:
+[Utworzenie inwentaryzacji](https://darsoft.atlassian.net/servicedesk/customer/kb/view/466223105?source=issue-view)
 
 ## Warunki przyszłego uruchomienia
 Zatwierdź reguły i upoważnienie do publicznych odpowiedzi. Filtr kolejki został podany i sprawdzony przez API. Zweryfikuj źródła wiedzy i przejścia statusów. Skonfiguruj harmonogram i trwały rejestr przetwarzania.
