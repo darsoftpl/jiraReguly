@@ -1,5 +1,5 @@
 # Reguły odpowiedzi Jira
-Wersja 0.32 — aktywne, 17.12.2026
+Wersja 0.33 — aktywne, 18.12.2026
 
 Projekt: PTDST
 Kolejka: Dzisiaj uaktualnione
@@ -220,6 +220,15 @@ Stosuj dokładnie poniższą odpowiedź zgodnie z nadrzędną R-001 i ogólnymi 
 ### Wzór odpowiedzi R-017
 W celu wykonania tego zadania proszę zapoznać się z artykułem:
 [Utworzenie inwentaryzacji](https://darsoft.atlassian.net/servicedesk/customer/kb/view/466223105?source=issue-view)
+
+## Reguła R-018 — brak zapamiętywania ustawień list i kolejności kolumn
+Warunek: klient zgłasza, że program nie zapamiętuje ustawień listy lub pyta, jak utrwalić układ kolumn, aby nie ustawiać ich ponownie. Wzmianka o aktualizacji nie jest wymagana. Przykład z 18.12.2026: PTDST-61069 („Blokada kolumn”, konieczność codziennego ustawiania kolejności kolumn).
+Sam zwrot „blokada kolumn” nie wystarcza. Nie stosuj do pytań wyłącznie o przypięcie kolumny podczas przewijania lub blokadę edycji.
+Stosuj dokładnie poniższą odpowiedź zgodnie z nadrzędną R-001 i ogólnymi zasadami obsługi kolejki, publikacji oraz weryfikacji statusu. Jeśli klient zastosował instrukcję i problem nadal występuje, przekaż sprawę do dalszej analizy.
+
+### Wzór odpowiedzi R-018
+Proszę zapoznać się z artykułem:  
+[Ustawienia. Brak zapamiętywania ustawień list po aktualizacji](https://darsoft.atlassian.net/servicedesk/customer/kb/view/2876276738?source=issue-view)
 
 ## Warunki przyszłego uruchomienia
 Zatwierdź reguły i upoważnienie do publicznych odpowiedzi. Filtr kolejki został podany i sprawdzony przez API. Zweryfikuj źródła wiedzy i przejścia statusów. Skonfiguruj harmonogram i trwały rejestr przetwarzania.
