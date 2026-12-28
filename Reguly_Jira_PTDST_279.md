@@ -1,5 +1,5 @@
 # Reguły odpowiedzi Jira
-Wersja 0.33 — aktywne, 18.12.2026
+Wersja 0.34 — aktywne, 28.12.2026
 
 Projekt: PTDST
 Kolejka: Dzisiaj uaktualnione
@@ -229,6 +229,15 @@ Stosuj dokładnie poniższą odpowiedź zgodnie z nadrzędną R-001 i ogólnymi 
 ### Wzór odpowiedzi R-018
 Proszę zapoznać się z artykułem:  
 [Ustawienia. Brak zapamiętywania ustawień list po aktualizacji](https://darsoft.atlassian.net/servicedesk/customer/kb/view/2876276738?source=issue-view)
+
+## Reguła R-019 — TERYT – brak aktywnej ulicy na datę zdarzenia
+
+Warunek dopasowania: w nierozwiązanym zgłoszeniu PTDST z kolejki 279 bieżący komunikat błędu (np. DS_KOMUNIKAT) zawiera „Błąd TERYT: Brak aktywnej ulicy o kodzie <kod ulicy> w miejscowości o kodzie <kod miejscowości> na przekazana datę zdarzenia”. Kody, data i godzina są zmienne. Dopuszczaj też pisownię „przekazaną”. Przykład zatwierdzony 28.12.2026: PTDST-61203. Sam błąd walidacji CEPIK ani problem z pobraniem danych z TERYT nie wystarczają.
+
+Działanie: podczas zleconej obsługi z zapisem opublikuj poniższą odpowiedź, a następnie zamknij zgłoszenie ze statusem „Rozwiązane”. R-001 ma pierwszeństwo. R-019 stanowi wyjątek od ogólnej zasady pozostawiania zmiany statusu automatyzacji Jira po odpowiedzi publicznej. Przed publikacją sprawdź historię komentarzy i dostępność przejścia do statusu „Rozwiązane”. Jeżeli odpowiedź już opublikowano i pozostaje dokończenie zamknięcia, nie publikuj jej ponownie. Jeśli brakuje przejścia lub historia wskazuje inny bieżący problem, pozostaw zgłoszenie do weryfikacji. Po zamknięciu zweryfikuj status i odnotuj wynik w raporcie.
+
+### Wzór odpowiedzi R-019
+W celu rozwiązania problemu należy wybrać adres istniejący w bazie TERYT.
 
 ## Warunki przyszłego uruchomienia
 Zatwierdź reguły i upoważnienie do publicznych odpowiedzi. Filtr kolejki został podany i sprawdzony przez API. Zweryfikuj źródła wiedzy i przejścia statusów. Skonfiguruj harmonogram i trwały rejestr przetwarzania.
