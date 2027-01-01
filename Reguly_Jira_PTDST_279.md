@@ -1,5 +1,5 @@
 # Reguły odpowiedzi Jira
-Wersja 0.34 — aktywne, 28.12.2026
+Wersja 0.35 — aktywne, 01.01.2027
 
 Projekt: PTDST
 Kolejka: Dzisiaj uaktualnione
@@ -238,6 +238,16 @@ Działanie: podczas zleconej obsługi z zapisem opublikuj poniższą odpowiedź,
 
 ### Wzór odpowiedzi R-019
 W celu rozwiązania problemu należy wybrać adres istniejący w bazie TERYT.
+
+## Reguła R-020 — BDO – niedopuszczony kod odpadu przy tworzeniu KEO
+
+Warunek dopasowania: w nierozwiązanym zgłoszeniu PTDST z kolejki 279 podczas tworzenia karty ewidencji odpadów (KEO_Utworz, również przy kopiowaniu kart na nowy rok) występuje komunikat „WasteCodeId[0]: Podany kod odpadu nie jest dopuszczony do użycia.” lub równoważny wpis w odpowiedzi JSON dla pola WasteCodeId. Numer kodu odpadu i nazwa programu mogą się różnić. Sam HTTP 400 nie wystarcza. Przykład: PTDST-61332.
+
+Działanie: podczas zleconej obsługi z zapisem opublikuj poniższą odpowiedź, a następnie zamknij zgłoszenie ze statusem „Rozwiązane”. R-001 ma pierwszeństwo. R-020 stanowi wyjątek od ogólnej zasady pozostawiania zmiany statusu automatyzacji Jira po odpowiedzi publicznej. Przed publikacją sprawdź historię komentarzy i dostępność przejścia do statusu „Rozwiązane”. Jeżeli odpowiedź już opublikowano i pozostaje dokończenie zamknięcia, nie publikuj jej ponownie. Jeśli brakuje przejścia lub historia wskazuje inny bieżący problem, pozostaw zgłoszenie do weryfikacji. Po zamknięciu zweryfikuj status i odnotuj wynik w raporcie.
+
+### Wzór odpowiedzi R-020
+W celu wykonania tego zadania proszę zapoznać się z artykułem:
+[Nowy katalog odpadów od 1 stycznia 2027](https://darsoft.atlassian.net/servicedesk/customer/kb/view/2929262597?source=issue-view)
 
 ## Warunki przyszłego uruchomienia
 Zatwierdź reguły i upoważnienie do publicznych odpowiedzi. Filtr kolejki został podany i sprawdzony przez API. Zweryfikuj źródła wiedzy i przejścia statusów. Skonfiguruj harmonogram i trwały rejestr przetwarzania.
